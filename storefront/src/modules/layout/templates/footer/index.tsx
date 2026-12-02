@@ -1,3 +1,5 @@
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
+import EtsyBuyLink from "@modules/common/components/etsy-buy-link"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { DabPalLogoLong } from "@modules/common/components/dab-pal-logo"
 
@@ -52,7 +54,7 @@ export default function Footer() {
             <h2>Your corner</h2>
             <LocalizedClientLink href="/about">About Dab Pal</LocalizedClientLink>
             <LocalizedClientLink href="/contact">Contact & help</LocalizedClientLink>
-            <LocalizedClientLink href="/cart">Your cart</LocalizedClientLink>
+            {ETSY_CHECKOUT ? <EtsyBuyLink className="underline" /> : <LocalizedClientLink href="/cart">Your cart</LocalizedClientLink>}
             <LocalizedClientLink href="/account">
               Your account
             </LocalizedClientLink>

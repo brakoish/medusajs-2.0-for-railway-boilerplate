@@ -2,6 +2,7 @@ import { getDabPalSettings } from "@lib/data/dabpal-settings"
 import { getProductByHandle } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { shopProducts } from "@modules/store/templates/shop-products"
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
 import PalPickerClient from "./picker"
 
 export default async function PalPicker({
@@ -9,7 +10,7 @@ export default async function PalPicker({
 }: {
   heading?: "h1" | "h2"
 }) {
-  const [region, settings] = await Promise.all([getRegion("us"), getDabPalSettings()])
+  const [region, settings] = await Promise.all([ETSY_CHECKOUT ? null : getRegion("us"), getDabPalSettings()])
   const finishes = await Promise.all(
     shopProducts
       .filter((p) => p.available)

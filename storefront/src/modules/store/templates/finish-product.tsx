@@ -2,12 +2,26 @@ import { getDabPalSettings, type DabPalSettings } from "@lib/data/dabpal-setting
 import { getProductByHandle } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { getBaseURL } from "@lib/util/env"
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
 import { buildProductGroupSchema } from "@lib/util/product-schema"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { shopProducts } from "./shop-products"
 import UnifiedProduct, { type FinishCatalog } from "./unified-product"
 
 export default async function FinishProductTemplate() {
+  if (ETSY_CHECKOUT) {
+    const settings = await getDabPalSettings()
+    return (
+      <main className="studio-product">
+        <section className="content-container py-6 small:py-12">
+          <UnifiedProduct catalog={[]} settings={settings}>
+            <ProductDetails settings={settings} />
+            <ProductInstructions settings={settings} />
+          </UnifiedProduct>
+        </section>
+      </main>
+    )
+  }
   const [region, settings] = await Promise.all([getRegion("us"), getDabPalSettings()])
   if (!region) throw new Error("Store region unavailable")
   const products = await Promise.all(shopProducts.filter(product => product.available).map(async product => ({

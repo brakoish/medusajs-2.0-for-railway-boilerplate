@@ -1,5 +1,7 @@
 "use client"
 
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
+import EtsyBuyLink from "@modules/common/components/etsy-buy-link"
 import { Canvas } from "@react-three/fiber"
 import { OrbitControls, useGLTF } from "@react-three/drei"
 import { Button } from "@medusajs/ui"
@@ -372,7 +374,12 @@ const BuildSummary = ({
       ))}
     </dl>
     <p className="mt-4 text-sm font-medium text-zinc-600">{colorSummary}</p>
-    <div className="mt-5 grid gap-3">
+    {ETSY_CHECKOUT ? (
+      <div className="mt-5 grid gap-3">
+        <p className="text-sm">This is a preview. See the Etsy listing for available Dab Pal options.</p>
+        <EtsyBuyLink className="studio-button w-full" />
+      </div>
+    ) : <div className="mt-5 grid gap-3">
       <div className="flex items-center justify-between text-sm">
         <span className="font-medium text-zinc-950">Custom Dab Pal</span>
         <span className="font-semibold text-zinc-950">{typeof customVariant?.calculated_price?.calculated_amount === "number" ? new Intl.NumberFormat("en-US", { style: "currency", currency: customVariant.calculated_price.currency_code || "usd" }).format(customVariant.calculated_price.calculated_amount) : "Price unavailable"}</span>
@@ -389,7 +396,7 @@ const BuildSummary = ({
           ? "Add custom to cart"
           : "Customs opening soon"}
       </Button>
-    </div>
+    </div>}
   </div>
 )
 

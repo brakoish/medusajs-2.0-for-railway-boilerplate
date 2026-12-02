@@ -1,3 +1,5 @@
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
+import EtsyBuyLink from "@modules/common/components/etsy-buy-link"
 import { Suspense } from "react"
 import { ShoppingCart } from "@medusajs/icons"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -26,7 +28,7 @@ export default function Nav() {
           </LocalizedClientLink>
           <LocalizedClientLink href="/blog">Field notes</LocalizedClientLink>
         </div>
-        <Suspense
+        {ETSY_CHECKOUT ? <EtsyBuyLink /> : <Suspense
           fallback={
             <LocalizedClientLink
               href="/cart"
@@ -38,7 +40,7 @@ export default function Nav() {
           }
         >
           <CartButton />
-        </Suspense>
+        </Suspense>}
       </nav>
     </header>
   )

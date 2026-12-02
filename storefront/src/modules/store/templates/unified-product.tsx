@@ -1,5 +1,7 @@
 "use client"
 
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
+import EtsyBuyLink from "@modules/common/components/etsy-buy-link"
 import Image from "next/image"
 import type { DabPalSettings } from "@lib/data/dabpal-settings"
 import { useSearchParams } from "next/navigation"
@@ -94,6 +96,12 @@ export default function UnifiedProduct({ catalog, settings, children }: { catalo
             </div>
             <p className="mt-2 text-sm text-gray-600">{settings.finishes[finish].description}{finish === "marble" && " Color preview shown."}</p>
           </fieldset>
+          {ETSY_CHECKOUT ? (
+            <div className="space-y-3">
+              <EtsyBuyLink className="studio-button w-full min-h-[52px]" />
+              <p className="text-sm">Choose from available options and see pricing, shipping, and returns on Etsy.</p>
+            </div>
+          ) : <>
           <fieldset disabled={pending} aria-describedby={pack !== "1" ? "pack-contents" : undefined}>
             <legend className="text-sm font-semibold mb-2">Pack size</legend>
             <div className="grid grid-cols-3 gap-2">
@@ -128,6 +136,7 @@ export default function UnifiedProduct({ catalog, settings, children }: { catalo
             <PdpBuyNow key={variant?.id} variant={variant} countryCode="us" inStock={inStock} disabled={pending || !hasPrice} />
             <p className="text-sm"><LocalizedClientLink href="/shipping-returns" className="underline">14-day returns from delivery, including opened kits.</LocalizedClientLink></p>
           </div>
+          </>}
         </div>
         <div className="mt-6 small:hidden">
           <ProductDemo poster={settings.finishes[finish].image} />

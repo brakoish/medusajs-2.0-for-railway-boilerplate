@@ -1,3 +1,5 @@
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
+import EtsyBuyLink from "@modules/common/components/etsy-buy-link"
 import HeroImage from "./hero-image"
 import { ArrowDown, ArrowRight } from "@medusajs/icons"
 
@@ -17,9 +19,9 @@ export default function Hero() {
         </h1>
         <p>Clean swabs, used swabs and your iso, in one pocket case.</p>
         <div className="studio-hero-actions">
-          <a href="#shop" className="studio-button">
+          {ETSY_CHECKOUT ? <EtsyBuyLink /> : <a href="#shop" className="studio-button">
             Pick your Pal <ArrowDown />
-          </a>
+          </a>}
           <a href="#how-it-works" className="studio-text-link">
             How it works <ArrowRight />
           </a>

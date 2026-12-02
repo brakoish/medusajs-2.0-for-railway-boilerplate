@@ -1,5 +1,7 @@
 "use client"
 
+import { ETSY_CHECKOUT } from "@lib/util/purchase-channel"
+import EtsyBuyLink from "@modules/common/components/etsy-buy-link"
 import { useState } from "react"
 import Image from "next/image"
 import { Check, ArrowRight } from "@medusajs/icons"
@@ -81,7 +83,7 @@ export default function PalPickerClient({
         <Heading id="picker-title" className="studio-display">
           Pick your Pal.
         </Heading>
-        <p className="studio-price">
+        {!ETSY_CHECKOUT && <p className="studio-price">
           {price ? (
             <>
               {price} <span>each</span>
@@ -89,7 +91,7 @@ export default function PalPickerClient({
           ) : (
             "Price unavailable"
           )}
-        </p>
+        </p>}
         <p>
           Includes case, slider + empty 1 oz bottle.
           <br />
@@ -97,13 +99,13 @@ export default function PalPickerClient({
         </p>
         <div className="studio-picker-facts">
           <p>Closed: 80 × 80 × 25 mm</p>
-          <p>
+          {!ETSY_CHECKOUT && <p>
             Made to order · 3–5 business days handling.
             <br />
             <LocalizedClientLink href="/#faq">
               14-day returns.
             </LocalizedClientLink>
-          </p>
+          </p>}
         </div>
       </div>
       <div className="studio-picker-controls">
@@ -142,12 +144,18 @@ export default function PalPickerClient({
               <span className="studio-finish-label">
                 {item.name}
                 {selected === item.handle ? " selected" : ""}
-                {!item.available ? " · Unavailable" : ""}
+                {!ETSY_CHECKOUT && !item.available ? " · Unavailable" : ""}
                 {item.name === "Marble" && <span className="block text-xs font-normal">Color preview</span>}
               </span>
             </label>
           ))}
         </fieldset>
+        {ETSY_CHECKOUT ? (
+          <>
+            <EtsyBuyLink className="studio-button studio-add" />
+            <p className="text-sm">See Etsy for available options and pricing.</p>
+          </>
+        ) : <>
         <button
           type="button"
           className="studio-button studio-add"
@@ -175,11 +183,12 @@ export default function PalPickerClient({
           )}
           {error && <p role="alert">{error}</p>}
         </div>
+        </>}
         <LocalizedClientLink
           href={`/store?finish=${finish?.handle === "white-speck" ? "marble" : "slate"}`}
           className="studio-detail-link"
         >
-          Details & multi-packs <ArrowRight />
+          {ETSY_CHECKOUT ? "Product details" : "Details & multi-packs"} <ArrowRight />
         </LocalizedClientLink>
       </div>
     </section>
