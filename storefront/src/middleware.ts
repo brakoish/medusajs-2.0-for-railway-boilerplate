@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { ETSY_CHECKOUT, ETSY_LISTING_URL } from "./lib/util/purchase-channel"
+import { ETSY_CHECKOUT, ETSY_SHOP_URL } from "./lib/util/purchase-channel"
 
 /**
  * Dab Pal is a single-region storefront (US only). Routes live at the root
@@ -41,7 +41,7 @@ export async function middleware(request: NextRequest) {
   // Leave checkout/return and order confirmations alone for past purchases.
   if (ETSY_CHECKOUT && /^\/(cart|checkout)\/?$/.test(pathname)) {
     // Don't forward request bodies or cart query parameters to Etsy.
-    return NextResponse.redirect(ETSY_LISTING_URL, 303)
+    return NextResponse.redirect(ETSY_SHOP_URL, 303)
   }
 
   const finishRoutes: Record<string, string> = {
